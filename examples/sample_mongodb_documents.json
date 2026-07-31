@@ -1,0 +1,26 @@
+[
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d1" },
+    "student_code": "STU-1001",
+    "first_name": "Asha",
+    "last_name": "Verma",
+    "email": "asha.verma@example.com",
+    "city_id": 1,
+    "category_id": 1,
+    "status": 1,
+    "created_time": "2026-07-31 08:15:00",
+    "modified_time": "2026-07-31 08:15:00"
+  },
+  {
+    "_id": { "$oid": "64f1a2b3c4d5e6f7a8b9c0d2" },
+    "student_code": "STU-1002",
+    "first_name": "Ravi",
+    "last_name": "Kumar",
+    "email": "ravi.kumar@example.com",
+    "city_id": 2,
+    "category_id": 2,
+    "status": 1,
+    "created_time": "2026-07-31 09:02:00",
+    "modified_time": "2026-07-31 09:02:00"
+  }
+]

@@ -1,0 +1,34 @@
+DUMP OPERATION — QUICK HELP
+============================
+
+Purpose: copy records from source to destination, incrementally, based
+on the primary key.
+
+Required arguments:
+  --source_table_name        source table or MongoDB collection name
+  --destination_table_name   destination table name
+  --primary_key               primary key column name
+  --limit                    TOTAL records to fetch+insert this run
+
+Optional arguments:
+  --primary_key_value        resume-after value (overrides checkpoint)
+  --select_batch_size        default 10000
+  --insert_batch_size        default 1000
+  --dry_run                  validate only, write nothing
+  --log_level                override LOG_LEVEL for this run
+
+Resume order of precedence:
+  1. --primary_key_value (CLI, always wins if given)
+  2. stored checkpoint (core/checkpoint_manager.py)
+  3. destination MAX(primary_key)  [MySQL-to-MySQL and MySQL-to-ClickHouse only]
+  4. start from the very beginning
+
+Example:
+  python3 db-type-wise-scripts/mysql-2-mysql/mysql_to_mysql_dump.py \
+      --source_table_name student_master \
+      --destination_table_name student_master \
+      --primary_key id --primary_key_value 0 --limit 100000 \
+      --select_batch_size 10000 --insert_batch_size 1000
+
+See docs/examples/ for per-pair walkthroughs and
+docs/07_CLI_Reference.md for the full argument reference.

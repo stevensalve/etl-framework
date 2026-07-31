@@ -1,0 +1,38 @@
+VALIDATION OPERATION — QUICK HELP
+===================================
+
+Purpose: compare source and destination for one date, and recover any
+records missing from the destination. Equal row counts are NEVER
+treated as proof the datasets match -- primary-key sets are always
+compared, in hourly buckets across the given date.
+
+Required arguments:
+  --source_table_name        source table or MongoDB collection name
+  --destination_table_name   destination table name
+  --primary_key                primary key column name
+  --date                     YYYY-MM-DD
+  --datetime_field           timestamp column/field for bucketing
+
+Optional arguments:
+  --insert_batch_size        recovery insert chunk size, default 1000
+  --source_fetch_batch_size  reserved for future large-bucket key pagination
+  --mysql_fetch_batch_size   backward-compatible alias (MySQL source only)
+  --dry_run                  report only, recover nothing
+  --log_level                override LOG_LEVEL for this run
+
+What gets fixed automatically:
+  Records present in source but MISSING from destination -> inserted.
+
+What does NOT get fixed automatically:
+  Records present in destination but not in source -> reported only,
+  NEVER deleted. Review these manually.
+
+Example:
+  python3 db-type-wise-scripts/mysql-2-mysql/mysql_to_mysql_validation.py \
+      --source_table_name student_master \
+      --destination_table_name student_master \
+      --primary_key id --date 2026-07-31 --datetime_field created_time \
+      --insert_batch_size 1000 --mysql_fetch_batch_size 1000
+
+See docs/examples/ for per-pair walkthroughs and
+docs/07_CLI_Reference.md for the full argument reference.

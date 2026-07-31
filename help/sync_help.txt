@@ -1,0 +1,36 @@
+SYNC OPERATION — QUICK HELP
+============================
+
+Purpose: apply recently modified source records to the destination.
+There is no --limit for sync — it processes every record modified
+within the configured time window.
+
+Required arguments:
+  --source_table_name        source table or MongoDB collection name
+  --destination_table_name   destination table name
+  --primary_key                primary key column name
+  --modified_field_name      timestamp column/field to filter on
+  --time_in_minutes          size of the sync window, must be positive
+
+Optional arguments:
+  --select_batch_size        paginates the fetch, default 10000
+  --insert_batch_size        paginates the write, default 1000
+  --dry_run                  validate only, write nothing
+  --log_level                override LOG_LEVEL for this run
+
+Write strategy by destination:
+  MySQL       -> INSERT ... ON DUPLICATE KEY UPDATE (true upsert)
+  ClickHouse  -> re-insert as a new version stamped with `_dw_time`;
+                 requires a ReplacingMergeTree (or equivalent) engine
+                 on the destination table -- ClickHouse has no row
+                 UPDATE mutation suitable for frequent sync.
+
+Example:
+  python3 db-type-wise-scripts/mysql-2-mysql/mysql_to_mysql_sync.py \
+      --source_table_name student_master \
+      --destination_table_name student_master \
+      --primary_key id --modified_field_name modified_time \
+      --time_in_minutes 6 --select_batch_size 10000 --insert_batch_size 100
+
+See docs/examples/ for per-pair walkthroughs and
+docs/07_CLI_Reference.md for the full argument reference.

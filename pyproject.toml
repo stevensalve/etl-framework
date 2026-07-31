@@ -1,0 +1,35 @@
+[project]
+name = "etl-framework"
+version = "0.1.0"
+description = "Open-source, CLI-based Python ETL framework for MySQL, MongoDB, and ClickHouse migration, sync, and validation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "etl-framework contributors" }]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# E402: every db-type-wise-scripts/ entry script and several scripts/*
+# intentionally call sys.path.insert() before importing project modules,
+# since they are meant to run standalone via `python3 script.py` without
+# the project installed as a package. This is a deliberate, documented
+# pattern (see any file under db-type-wise-scripts/), not an oversight.
+ignore = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+addopts = "-ra"
